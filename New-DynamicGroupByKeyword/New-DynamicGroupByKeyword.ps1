@@ -24,7 +24,7 @@
     Group.ReadWrite.All, Directory.Read.All
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0

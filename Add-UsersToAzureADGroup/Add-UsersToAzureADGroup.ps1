@@ -24,7 +24,7 @@
     GroupMember.ReadWrite.All, User.Read.All, Device.Read.All
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0

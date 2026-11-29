@@ -28,7 +28,7 @@
     Policy.Read.All, Directory.Read.All, Application.Read.All, Group.Read.All
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.1

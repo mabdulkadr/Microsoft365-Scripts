@@ -20,7 +20,7 @@
     User.Read.All, AuditLog.Read.All, Organization.Read.All, RoleManagement.Read.Directory
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0
