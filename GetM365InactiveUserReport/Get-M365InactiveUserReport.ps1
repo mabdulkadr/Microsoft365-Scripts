@@ -202,17 +202,17 @@ Function Connect_MgGraph
     $MsGraphBetaModule = Get-Module Microsoft.Graph.Beta -ListAvailable
     if ($MsGraphBetaModule -eq $null)
     { 
-        Write-Log -Message "Microsoft Graph Beta module is missing. It must be installed to run the script successfully."-Level 'WARNING'
+        Write-Log -Message "Microsoft Graph Beta module is missing. It must be installed to run the script successfully." -Level 'WARNING'
         $confirm = Read-Host "Are you sure you want to install Microsoft Graph Beta module? [Y] Yes [N] No"  
         if ($confirm -match "[yY]") 
         { 
-            Write-Log -Message "Installing Microsoft Graph Beta module..."-Level 'INFO'
+            Write-Log -Message "Installing Microsoft Graph Beta module..." -Level 'INFO'
             Install-Module Microsoft.Graph.Beta -Scope CurrentUser -AllowClobber
-            Write-Log -Message "Microsoft Graph Beta module installed successfully."-Level 'SUCCESS'
+            Write-Log -Message "Microsoft Graph Beta module installed successfully." -Level 'SUCCESS'
         } 
         else
         { 
-            Write-Log -Message "Exiting. Microsoft Graph Beta module is required for this script."-Level 'ERROR'
+            Write-Log -Message "Exiting. Microsoft Graph Beta module is required for this script." -Level 'ERROR'
             Exit 
         } 
     }
@@ -224,7 +224,7 @@ Function Connect_MgGraph
     }
     
     # Connecting to Microsoft Graph
-    Write-Log -Message "Connecting to Microsoft Graph..."-Level 'INFO'
+    Write-Log -Message "Connecting to Microsoft Graph..." -Level 'INFO'
     if (($TenantId -ne "") -and ($ClientId -ne "") -and ($CertificateThumbprint -ne ""))  
     {  
         Connect-MgGraph -TenantId $TenantId -AppId $ClientId -CertificateThumbprint $CertificateThumbprint 
@@ -236,14 +236,14 @@ Function Connect_MgGraph
 }
 
 Connect_MgGraph
-Write-Log -Message "If you encounter module-related conflicts, run the script in a fresh PowerShell window."-Level 'WARNING'
+Write-Log -Message "If you encounter module-related conflicts, run the script in a fresh PowerShell window." -Level 'WARNING'
 
 # Define the CSV export path in the script's directory
 $ExportCSV = Join-Path -Path $PSScriptRoot -ChildPath "InactiveM365UserReport_$((Get-Date -Format 'yyyy-MMM-dd-ddd hh-mm-ss tt')).csv"
 $ExportResults = @()  
 
 # Retrieve inactive users
-Write-Log -Message "Retrieving inactive users from Microsoft 365..."-Level 'INFO'
+Write-Log -Message "Retrieving inactive users from Microsoft 365..." -Level 'INFO'
 $RequiredProperties = @('UserPrincipalName', 'EmployeeId', 'DisplayName', 'CreatedDateTime', 'AccountEnabled', 'Department', 'JobTitle', 'RefreshTokensValidFromDateTime', 'SigninActivity')
 $Count = 0
 $PrintedUser = 0
@@ -305,9 +305,9 @@ Export-StandardHtmlReport -OutputPath $htmlPath -Title 'M365 Inactive User Repor
     -Body $tableHtml -Kpis $kpis -Version '1.0.0' -ReportName 'M365 Inactive User Report'
 
 # Final message
-Write-Log -Message "Script executed successfully. Exported report has $($htmlRows.Count) user(s)."-Level 'SUCCESS'
-Write-Log -Message "CSV:  $ExportCSV"-Level 'WARNING'
-Write-Log -Message "HTML: $htmlPath"-Level 'WARNING'
+Write-Log -Message "Script executed successfully. Exported report has $($htmlRows.Count) user(s)." -Level 'SUCCESS'
+Write-Log -Message "CSV:  $ExportCSV" -Level 'WARNING'
+Write-Log -Message "HTML: $htmlPath" -Level 'WARNING'
 Invoke-Item "$ExportCSV"
 
 # ============================================================================
@@ -866,7 +866,7 @@ function Get-StandardHtmlFooter {
     )
 
     $gradeBlock = if ($Grade) {
-        $tipAttr = if ($GradeTip) { " data-tooltip=`"$GradeTip`"" } else { '' }
+        $tipAttr = if ($GradeTip) { "data-tooltip=`"$GradeTip`"" } else { '' }
         @"
     <div class="footer-col">
         <div class="grade-card"$tipAttr>
