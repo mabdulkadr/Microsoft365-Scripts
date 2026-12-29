@@ -20,7 +20,7 @@ Prefix-based discovery, overflow groups, batched assignment — with manual sign
 
 # 📖 Overview
 
-**AzureAD-DeviceGroupManagement** is a PowerShell script that manages static Entra ID groups for Intune devices. It connects to Microsoft Graph (app credentials from the config block, then a manual Azure AD connection), finds or creates prefix-matched groups, and distributes devices so no group exceeds the member limit.
+**AzureAD-DeviceGroupManagement** is a PowerShell script that manages static Entra ID groups for Intune devices. It connects to Microsoft Graph, finds or creates prefix-matched groups, and distributes devices so no group exceeds the member limit.
 
 ---
 
@@ -89,7 +89,9 @@ AzureAD-DeviceGroupManagement
 
 ### PowerShell
 * PowerShell **5.1 or later**
-* `AzureAD` module; Microsoft Graph modules (auto-installed if missing)
+* Microsoft Graph modules (auto-installed if missing): `Microsoft.Graph.Authentication`, `Microsoft.Graph.Groups`, `Microsoft.Graph.Beta.DeviceManagement.Actions`
+* Sign-in requests the `DeviceManagementConfiguration.ReadWrite.All` and `Group.ReadWrite.All` scopes
+* Version 1.1.0 (2026-12-29) migrated the group operations from the deprecated AzureAD module to the Microsoft Graph PowerShell SDK. The old script called AzureAD cmdlets without importing the AzureAD module, so those calls could not run.
 
 ### Permissions
 * Entra ID admin able to create groups and manage memberships; Intune device read.

@@ -101,6 +101,10 @@ Device names must match Entra ID exactly.
 
 ---
 
+### Known limitation — AzureAD module dependency
+
+This tool still uses the deprecated `AzureAD` PowerShell module, so it needs Windows PowerShell 5.1 (the AzureAD module does not run on PowerShell 7). A Microsoft Graph migration was reviewed and **deferred on purpose**: the device lookup relies on `Get-AzureADDevice -SearchString`, whose Graph equivalent (`Get-MgDevice -SearchString`) behaves differently across Graph SDK versions (it needs a consistency-level header and a count variable for `$search` queries). The migration will be done only after a verified test run against a tenant, so the tool's behaviour does not change silently. Everything else in this repository that could be migrated with confirmed equivalents has been migrated.
+
 ## 👤 Author
 
 **Mohammad Abdelkader Omar**
