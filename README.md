@@ -2,40 +2,56 @@
 
 # 📦 Microsoft365-Scripts
 
-**Enterprise PowerShell toolkit for Microsoft 365 / Entra ID administration.**
+**PowerShell toolkit for Microsoft 365 and Entra ID administration**
 
 28 tools across 6 domains — every tool lives in its own folder with its script and README.
 
-[![Mode](https://img.shields.io/badge/Mode-CLI-334155?style=for-the-badge)](#-usage)
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#%EF%B8%8F-requirements)
-[![Tools](https://img.shields.io/badge/Tools-28%20Tools-10B981?style=for-the-badge)](#-tool-catalog)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
-[![Version](https://img.shields.io/badge/Version-1.0.0-334155?style=for-the-badge)](#-overview)
-
-[Overview](#-overview) • [Features](#-core-features) • [Catalog](#-tool-catalog) • [Structure](#-project-structure) • [Requirements](#%EF%B8%8F-requirements) • [License](#-license)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0F172A?style=flat-square)](#️-requirements)
+[![Tools](https://img.shields.io/badge/Tools-28-10B981?style=flat-square)](#-index)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](#-license)
 
 </div>
 
 ---
 
-# 📖 Overview
+## 📋 Overview
 
 Microsoft365-Scripts is a set of 28 PowerShell tools for Microsoft 365 and Entra ID work: reporting, auditing, group management, guest lifecycle, licensing, and bulk administration. Each tool has its own folder with a script and README, and all of them use the same header, logging, and report layout. They run on PowerShell 5.1.
 
----
+## ✨ Features
 
-# ✨ Core Features
+- 28 self-contained CLI (command-line) tools across six Microsoft 365 and Entra ID domains
+- A canonical header, structured logging, and reports written beside the script in every tool
+- Shared conventions across the collection keep behavior consistent between tools
 
-* 28 self-contained CLI tools across six Microsoft 365 and Entra ID domains
-* A canonical header, structured logging, and reports written beside the script in every tool
-* Shared conventions across the collection keep behavior consistent between tools
+## ⚙️ Requirements
 
----
+- Windows 10 / Windows 11 with PowerShell **5.1 or later**
+- Per-tool modules and Graph permissions are listed in each tool's README
+- Logs: `C:\ProgramData\<ToolName>\Logs\` (general CLI tools)
 
-# 🗂️ Tool Catalog
+## 🚀 Installation
 
-## 📊 Reporting & Audit (Entra ID)
+Download or clone the repository, then run any tool from its own folder:
+
+```powershell
+git clone https://github.com/mabdulkadr/Microsoft365-Scripts.git
+cd Microsoft365-Scripts
+```
+
+## 💻 Usage
+
+Open a tool's folder and run its script. Each tool's README documents its parameters, exit codes, requirements, and operational notes.
+
+```powershell
+cd Get-EntraLicenseReport
+.\Get-EntraLicenseReport.ps1
+```
+
+## 📚 Index
+
+### 📊 Reporting & Audit (Entra ID)
 
 | Tool | What it does |
 |------|--------------|
@@ -49,7 +65,7 @@ Microsoft365-Scripts is a set of 28 PowerShell tools for Microsoft 365 and Entra
 | [Get-EntraRiskyUsers](Get-EntraRiskyUsers/README.md) | Risky users + 14-day risk detections |
 | [Get-EntraSignInReport](Get-EntraSignInReport/README.md) | Sign-in log analysis (failures, MFA, legacy auth, risk) |
 
-## 📊 Reporting (Exchange / Mailbox)
+### 📊 Reporting (Exchange / Mailbox)
 
 | Tool | What it does |
 |------|--------------|
@@ -61,7 +77,7 @@ Microsoft365-Scripts is a set of 28 PowerShell tools for Microsoft 365 and Entra
 | [HybridUserAudit](HybridUserAudit/README.md) | Merged on-prem AD + Entra ID user report |
 | [Invoke-M365LicenseReport](Invoke-M365LicenseReport/README.md) | License allocation and usage (SKU-level) |
 
-## 👥 Group Management
+### 👥 Group Management
 
 | Tool | What it does |
 |------|--------------|
@@ -74,32 +90,29 @@ Microsoft365-Scripts is a set of 28 PowerShell tools for Microsoft 365 and Entra
 | [New-DynamicGroupFromAdOu](New-DynamicGroupFromAdOu/README.md) | Mirror on-prem OUs as dynamic device groups |
 | [Add-ExchangeOnlineUsersToDistributionGroup](Add-ExchangeOnlineUsersToDistributionGroup/README.md) | Bulk-add users to an EXO distribution group |
 
-## 🧑‍💼 Guest Lifecycle
+### 🧑‍💼 Guest Lifecycle
 
 | Tool | What it does |
 |------|--------------|
 | [Get-GuestUserReport](Get-GuestUserReport/README.md) | Guest inventory export (audit first) |
 | [Remove-GuestUsersFromCsv](Remove-GuestUsersFromCsv/README.md) | Bulk guest removal with safety checks (remove second) |
 
-## 🛡️ Bulk Administration
+### 🛡️ Bulk Administration
 
 | Tool | What it does |
 |------|--------------|
 | [BulkUserResetTool](BulkUserResetTool/README.md) | Bulk password reset, session revoke, sign-in block, device disable |
 
-## 📝 Documentation
+### 📝 Documentation
 
 | Tool | What it does |
 |------|--------------|
 | [Invoke-M365Documentation](Invoke-M365Documentation/README.md) | Word documentation for Intune + Entra ID via menu picker |
 
----
-
-# 📂 Project Structure
+## 🗂️ Project Structure
 
 ```text
 Microsoft365-Scripts
-│
 ├── README.md                          ← this catalog
 ├── Get-EntraAdminRoleReport/
 │   ├── Get-EntraAdminRoleReport.ps1
@@ -113,47 +126,45 @@ Microsoft365-Scripts
 
 Every tool folder contains its script plus its own README with parameters, exit codes, requirements, and operational notes.
 
----
+## 🛡️ Safety
 
-# ⚙️ Requirements
+- Test every tool in staging before production, as described in each README's Disclaimer
+- Guest lifecycle order: `Get-GuestUserReport` (audit), then `Remove-GuestUsersFromCsv` (remove)
+- Dynamic-group variants: CSV bulk, single keyword, or on-prem OU mirror. Pick the one that fits the task
 
-* Windows 10 / Windows 11 with PowerShell **5.1 or later**
-* Per-tool modules and Graph permissions are listed in each tool's README
-* Logs: `C:\ProgramData\<ToolName>\Logs\` (general CLI tools)
+## 📊 Logging & Exit Codes
 
----
+Logs are written to `C:\ProgramData\<ToolName>\Logs\` for the general CLI tools. Each tool's README documents its own exit codes.
 
-# 🛡 Operational Notes
-* Test every tool in staging before production, as described in each README's Disclaimer.
-* Guest lifecycle order: `Get-GuestUserReport` (audit), then `Remove-GuestUsersFromCsv` (remove).
-* Dynamic-group variants: CSV bulk, single keyword, or on-prem OU mirror. Pick the one that fits the task.
+## 📜 Changelog
 
----
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## 👤 Author
 
 **Mohammad Abdelkader Omar**
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 Website: [momar.tech](https://momar.tech)
+Tool page: [Microsoft365-Scripts on momar.tech](https://www.momar.tech/)
+
+## ⚠️ Disclaimer
+
+These tools are provided as-is with no warranty of any kind. Test generated tools in a staging environment before deploying to production. The authors assume no liability for any damage or data loss resulting from their use.
 
 ---
 
-## 📜 License
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
-
----
-
-## ⚠ Disclaimer
-
-This skill and every script it generates are provided as-is with no warranty of any kind. Test generated tools in a staging environment before deploying to production. The authors assume no liability for any damage or data loss resulting from their use.
-
----
 <div align="center">
 
-⭐ **If this skill saves you time, star the repo — it helps others find it.**
+⭐ **If these tools save you time, star the repo — it helps others find it.** · [Report an Issue](https://github.com/mabdulkadr/Microsoft365-Scripts/issues) · [momar.tech](https://momar.tech)
 
-[Report an Issue](../../issues) · [momar.tech](https://momar.tech)
-
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
 </div>
