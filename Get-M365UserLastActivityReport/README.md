@@ -93,6 +93,12 @@ Get-M365UserLastActivityReport
 ### Permissions
 * Exchange Online admin (mailbox statistics read).
 
+### Known limitation — MSOnline dependency
+
+This tool intentionally still uses the **MSOnline** module (deprecated by Microsoft) together with Exchange Online mailbox statistics to produce its "real last logon" data. It has **not** been migrated to Microsoft Graph on purpose: the closest Graph equivalent, the `signInActivity` data returned by `Get-MgUser`, requires an **Entra ID P1 or P2 license** and reports application sign-in activity, which is not the same data as the last-logon values this report is built on. A forced migration would silently change the report's meaning and break it for tenants without that license.
+
+If your tenant has Entra ID P1/P2, the Graph alternative is `Get-MgUser` with the `signInActivity` property, or the Microsoft Graph sign-in reports — treat the result as a different (sign-in activity) report.
+
 ---
 
 # 🛡 Operational Notes
