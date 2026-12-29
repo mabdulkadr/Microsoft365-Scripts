@@ -144,16 +144,15 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes.
 
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
 ## 👤 Author
 
 **Mohammad Abdelkader Omar**
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 Website: [momar.tech](https://momar.tech)
-Tool page: [Microsoft365-Scripts on momar.tech](https://www.momar.tech/)
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## ⚠️ Disclaimer
 
@@ -163,8 +162,10 @@ These tools are provided as-is with no warranty of any kind. Test generated tool
 
 <div align="center">
 
-⭐ **If these tools save you time, star the repo — it helps others find it.** · [Report an Issue](https://github.com/mabdulkadr/Microsoft365-Scripts/issues) · [momar.tech](https://momar.tech)
+⭐ **If these tools save you time, star the repo — it helps others find it.**
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
+[Report an Issue](https://github.com/mabdulkadr/Microsoft365-Scripts/issues) · [momar.tech](https://momar.tech)
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
 </div>
