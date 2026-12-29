@@ -61,9 +61,9 @@ Import-Module ActiveDirectory -ErrorAction Stop               # For querying loc
 Import-Module Microsoft.Graph.Users -ErrorAction Stop         # For querying Microsoft Entra ID users
 
 # =============================== Connect to Microsoft Graph ===============================
-Write-Host "Connecting to Microsoft Graph..."-ForegroundColor Cyan
+Write-Host "Connecting to Microsoft Graph..." -ForegroundColor Cyan
 Connect-MgGraph -Scopes "User.Read.All", "Directory.Read.All" -NoWelcome
-Write-Host "Connected to Microsoft Graph.`n"-ForegroundColor Green
+Write-Host "Connected to Microsoft Graph.`n" -ForegroundColor Green
 
 # =============================== Setup Export Paths (beside the script, Law 12) ===============================
 $scriptDirectory = if ($PSScriptRoot) { $PSScriptRoot } elseif ($PSCommandPath) { Split-Path -Parent $PSCommandPath } else { (Get-Location).Path }
@@ -91,7 +91,7 @@ $htmlRows = @()
 Start-Transcript -Path $logPath -Append
 
 # =============================== Fetch Users from Microsoft Entra ID ===============================
-Write-Host "Fetching Entra ID users..."-ForegroundColor Yellow
+Write-Host "Fetching Entra ID users..." -ForegroundColor Yellow
 $entraUsers = @{}
 $j = 0
 try {
@@ -102,13 +102,13 @@ try {
         $j++
         Write-Host "[EntraID] $j - $username : $($_.DisplayName)" -ForegroundColor DarkYellow
     }
-    Write-Host "`nTotal Entra ID users: $j"-ForegroundColor Green
+    Write-Host "`nTotal Entra ID users: $j" -ForegroundColor Green
 } catch {
-    Write-Host "Failed to load Entra ID users: $($_.Exception.Message)"-ForegroundColor Red
+    Write-Host "Failed to load Entra ID users: $($_.Exception.Message)" -ForegroundColor Red
 }
 
 # =============================== Fetch AD Users and Generate Merged Report ===============================
-Write-Host "`nFetching AD users..."-ForegroundColor Yellow
+Write-Host "`nFetching AD users..." -ForegroundColor Yellow
 $i = 0
 Get-ADUser -Filter * -Properties * | ForEach-Object {
     $adUser   = $_
@@ -141,7 +141,7 @@ Get-ADUser -Filter * -Properties * | ForEach-Object {
     # Append to CSV and collect the same row for the HTML dashboard.
     $record | Select-Object $columns | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8 -Append
     $htmlRows += $record
-    Write-Host "[] $i - $username : $($record.DisplayName)"-ForegroundColor Green
+    Write-Host "[] $i - $username : $($record.DisplayName)" -ForegroundColor Green
 }
 
 # =============================== Carbon HTML Dashboard (same rows, no re-query) ===============================
@@ -172,7 +172,7 @@ Export-StandardHtmlReport -OutputPath $htmlPath -Title 'Hybrid User Audit' -Subt
 
 # =============================== Wrap-Up ===============================
 Stop-Transcript
-Write-Host "`nReport saved to: $csvPath"-ForegroundColor Green
+Write-Host "`nReport saved to: $csvPath" -ForegroundColor Green
 Start-Process "explorer.exe" -ArgumentList (Split-Path $csvPath)
 
 # ============================================================================
@@ -731,7 +731,7 @@ function Get-StandardHtmlFooter {
     )
 
     $gradeBlock = if ($Grade) {
-        $tipAttr = if ($GradeTip) { " data-tooltip=`"$GradeTip`"" } else { '' }
+        $tipAttr = if ($GradeTip) { "data-tooltip=`"$GradeTip`"" } else { '' }
         @"
     <div class="footer-col">
         <div class="grade-card"$tipAttr>

@@ -189,7 +189,7 @@ $OpenDialog = New-Object System.Windows.Forms.OpenFileDialog
 $OpenDialog.Filter = "CSV Files (*.csv)|*.csv"
 $OpenDialog.Title  = "Select CSV with UserPrincipalName column"
 if ($OpenDialog.ShowDialog() -ne 'OK') {
-    Write-Log -Message "No file selected. Exiting."-Level 'ERROR'
+    Write-Log -Message "No file selected. Exiting." -Level 'ERROR'
     exit
 }
 $InputCsv = $OpenDialog.FileName
@@ -203,7 +203,7 @@ if ($List[0].PSObject.Properties.Name -contains 'UserPrincipalName') {
 } elseif ($List[0].PSObject.Properties.Name -contains 'Email') {
     $Col = 'Email'
 } else {
-    Write-Log -Message "No UserPrincipalName or Email column found."-Level 'ERROR'
+    Write-Log -Message "No UserPrincipalName or Email column found." -Level 'ERROR'
     exit
 }
 
@@ -228,18 +228,18 @@ foreach ($row in $List) {
 
             if ($realType -eq "guest") {
                 Remove-MgUser -UserId $user.Id -Confirm:$false
-                Write-Log -Message "Deleted guest: $upn"-Level 'SUCCESS'
+                Write-Log -Message "Deleted guest: $upn" -Level 'SUCCESS'
                 $Deleted++
             } else {
                 Write-Log -Message "⏩ Skipped (not guest): $upn (UserType returned: $realType)" -Level 'INFO'
                 $Skipped++
             }
         } else {
-            Write-Log -Message "Not found: $upn"-Level 'WARNING'
+            Write-Log -Message "Not found: $upn" -Level 'WARNING'
             $NotFound++
         }
     } catch {
-        Write-Log -Message "Failed to process: $upn | $_"-Level 'ERROR'
+        Write-Log -Message "Failed to process: $upn | $_" -Level 'ERROR'
         $Failed++
     }
 }
