@@ -46,6 +46,19 @@
 .NOTES
     Part of Microsoft365-Scripts toolkit - Identity,M365,Exchange
     Exit codes: 0 = success, 1 = failure, 2 = script error
+
+    KNOWN LIMITATION - MSOnline dependency (documented 2026-12-29):
+    This script intentionally still uses the MSOnline module (Get-MsolUser,
+    Connect-MsolService) together with Exchange Online mailbox statistics to
+    produce its "real last logon" data. It has NOT been migrated to Microsoft
+    Graph on purpose: the closest Graph equivalent, the signInActivity data
+    returned by Get-MgUser, requires an Entra ID P1 or P2 license and reports
+    application sign-in activity, which is not the same data as the last-logon
+    values this report is built on. A forced migration would silently change
+    the report's meaning and break it for tenants without that license.
+    Graph alternative, if your tenant has Entra ID P1/P2: use Get-MgUser with
+    the signInActivity property, or the Microsoft Graph sign-in reports, and
+    treat the result as a different (sign-in activity) report.
     Elevation is detected at runtime via Test-IsElevated and degrades gracefully.
 #>
 

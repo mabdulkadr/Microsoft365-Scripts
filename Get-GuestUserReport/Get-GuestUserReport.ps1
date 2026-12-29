@@ -206,7 +206,7 @@ if (-not (Get-Module -ListAvailable -Name Microsoft.Graph)) {
 # Connect to Graph
 
 Connect-MgGraph
-Write-Log -Message "✅ Connected to Microsoft Graph" -Level 'SUCCESS'
+Write-Log -Message "Connected to Microsoft Graph"-Level 'SUCCESS'
 
 # Collection state (export paths are resolved at export time for a shared CSV/HTML timestamp).
 $Results = @()
@@ -327,7 +327,7 @@ if ($Results.Count -gt 0) {
     )
     Export-StandardHtmlReport -OutputPath $htmlPath -Title 'Guest User Report' -Subtitle ("Guests: $($htmlRows.Count) | Companies: $companyCount") `
         -Body $tableHtml -Kpis $kpis -Version '1.0.0' -ReportName 'Guest User Report'
-    Write-Log -Message "✅ Export completed successfully!" -Level 'SUCCESS'
+    Write-Log -Message "Export completed successfully!"-Level 'SUCCESS'
     Write-Log -Message "CSV:  $csvPath ($($Results.Count) rows)" -Level 'SUCCESS'
     Write-Log -Message "HTML: $htmlPath" -Level 'SUCCESS'
 
@@ -336,7 +336,7 @@ if ($Results.Count -gt 0) {
         Invoke-Item $csvPath
     }
 } else {
-    Write-Log -Message "❌ No guest users found matching filters." -Level 'WARNING'
+    Write-Log -Message "No guest users found matching filters."-Level 'WARNING'
 }
 
 # Disconnect
