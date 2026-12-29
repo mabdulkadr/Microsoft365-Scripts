@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- SECURITY.md, GitHub issue templates, and a pull request template (community health files, unified across the author's repositories).
+- Documented known-limitation notes in the `Add-DevicesToAzureADGroup` and `Get-GroupMailboxActivityReport` READMEs (AzureAD module dependency; Graph migration deferred with the technical reason recorded).
+
+### Changed
+
+- `Add-IntuneDevicesToStaticGroup` 1.1.0: group operations migrated from the deprecated AzureAD module to the Microsoft Graph PowerShell SDK (the old script called AzureAD cmdlets without importing the module). `Connect-MgGraph` now also requests the `Group.ReadWrite.All` scope. Public parameters and behaviour are unchanged.
+- Root README: added the live CI status badge and the momar.tech tool-page link.
+
+
 ### Changed
 
 - Documentation standardised to the unified layout: README restructured (Overview / Features / Requirements / Installation / Usage / Examples / Safety / Logging & Exit Codes), badge row reduced to the standard set, and this CHANGELOG plus CONTRIBUTING.md introduced. (2026-12-29)

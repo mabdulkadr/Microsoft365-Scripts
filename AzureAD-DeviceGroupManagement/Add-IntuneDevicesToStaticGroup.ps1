@@ -7,7 +7,7 @@
 
 .DESCRIPTION
     This script automatically connects to Microsoft Graph using app-based authentication with the provided Tenant ID, App ID, and App Secret.
-    It then allows for a manual connection to Azure AD. The script checks for existing static groups with a specified prefix, creates new groups if necessary,
+    The script checks for existing static groups with a specified prefix, creates new groups if necessary,
     and adds devices from Intune to these groups. It ensures that no group exceeds 500 members by distributing devices across available groups
     or creating new ones as needed.
 
@@ -24,9 +24,10 @@
     Mohammad Abdelkader Omar
 
 .VERSION
-    1.0.0
+    1.1.0
 
 .CHANGELOG
+    1.1.0 (2026-12-29) - Migrated the group operations from the deprecated AzureAD module to the Microsoft Graph PowerShell SDK (Get-MgGroup, New-MgGroup, Get-MgGroupMember, New-MgGroupMember). The old script called AzureAD cmdlets without ever importing the AzureAD module, so those calls could not run. Connect-MgGraph now also requests the Group.ReadWrite.All scope. Public parameters and behaviour are unchanged.
     1.0.0 (2026-09-16) - Compliance hardening: canonical rich header + ErrorActionPreference Stop
 
 .LASTUPDATE
@@ -126,14 +127,12 @@ if (-not (Get-Module -ListAvailable -Name Microsoft.Graph.Beta.DeviceManagement.
 
 # Import necessary modules
 Import-Module Microsoft.Graph.Authentication
+Import-Module Microsoft.Graph.Groups
 Import-Module Microsoft.Graph.Beta.DeviceManagement.Actions
 
 
 # Authenticate with an MFA enabled account
-Connect-MgGraph -Scopes "DeviceManagementConfiguration.ReadWrite.All"
-
-# Connect to AzureAD
-Connect-AzureAD
+Connect-MgGraph -Scopes "DeviceManagementConfiguration.ReadWrite.All", "Group.ReadWrite.All"
 
 # Computes the next zero-padded group number from existing prefixed names.
 Function Get-NextGroupNumber {
@@ -164,13 +163,13 @@ Function Create-NewGroup {
     )
 
     try {
-        $newGroup = New-AzureADGroup -DisplayName $GroupName `
+        $newGroup = New-MgGroup -DisplayName $GroupName `
                                      -MailEnabled $false `
                                      -SecurityEnabled $true `
                                      -MailNickname $GroupName `
                                      -Description "Static security group containing up to $BatchSize Windows devices."
 
-        Log-Message "Created group: $GroupName (Id: $($newGroup.ObjectId))" -MessageType "SUCCESS"
+        Log-Message "Created group: $GroupName (Id: $($newGroup.Id))" -MessageType "SUCCESS"
         return $newGroup
     } catch {
         Log-Message "Failed to create group $GroupName : $_" -MessageType "ERROR"
@@ -188,7 +187,7 @@ Function Add-DevicesToGroup {
 
     try {
         Log-Message "Retrieving existing members of group '$GroupName'..." -MessageType "INFO"
-        $existingMembers = Get-AzureADGroupMember -ObjectId $GroupId -All $true | Select-Object -ExpandProperty ObjectId
+        $existingMembers = Get-MgGroupMember -GroupId $GroupId -All | Select-Object -ExpandProperty Id
         $existingMemberSet = @{}
         foreach ($memberId in $existingMembers) {
             $existingMemberSet[$memberId] = $true
@@ -205,7 +204,7 @@ Function Add-DevicesToGroup {
 
         foreach ($device in $devicesToAdd) {
             try {
-                Add-AzureADGroupMember -ObjectId $GroupId -RefObjectId $device.Id -ErrorAction Stop
+                New-MgGroupMember -GroupId $GroupId -DirectoryObjectId $device.Id -ErrorAction Stop
                 Log-Message "Added device '$($device.DisplayName)' (Id: $($device.Id)) to group '$GroupName'." -MessageType "SUCCESS"
             } catch {
                 Log-Message "Failed to add device '$($device.DisplayName)' (Id: $($device.Id)) to group '$GroupName': $_" -MessageType "ERROR"
@@ -243,7 +242,7 @@ Function Get-DevicesAndAssignToGroups {
 
     Log-Message "Retrieving existing groups with prefix '$GroupNamePrefix'..." -MessageType "INFO"
     try {
-        $existingGroups = Get-AzureADGroup -Filter "startswith(DisplayName,'$GroupNamePrefix')"
+        $existingGroups = Get-MgGroup -Filter "startswith(displayName,'$GroupNamePrefix')" -All
         $existingGroupNames = $existingGroups | Select-Object -ExpandProperty DisplayName
     } catch {
         Log-Message "Error retrieving existing groups: $_" -MessageType "ERROR"
@@ -284,13 +283,13 @@ Function Get-DevicesAndAssignToGroups {
 
         if ($existingGroup) {
             Log-Message "Group '$groupName' already exists. Assigning devices to this group." -MessageType "INFO"
-            Add-DevicesToGroup -GroupId $existingGroup.ObjectId -Devices $deviceGroups[$groupIndex] -GroupName $groupName
+            Add-DevicesToGroup -GroupId $existingGroup.Id -Devices $deviceGroups[$groupIndex] -GroupName $groupName
         } else {
             Log-Message "Group '$groupName' does not exist. Creating new group." -MessageType "INFO"
             $newGroup = Create-NewGroup -GroupName $groupName
 
             if ($newGroup) {
-                Add-DevicesToGroup -GroupId $newGroup.ObjectId -Devices $deviceGroups[$groupIndex] -GroupName $groupName
+                Add-DevicesToGroup -GroupId $newGroup.Id -Devices $deviceGroups[$groupIndex] -GroupName $groupName
             } else {
                 Log-Message "Skipping device assignment for group '$groupName' due to creation failure." -MessageType "ERROR"
             }

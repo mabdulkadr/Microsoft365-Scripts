@@ -110,6 +110,10 @@ This script takes no command-line parameters. Targets, credentials, SMTP, and ou
 
 ---
 
+### Known limitation — AzureAD module inside the report workers
+
+This report still uses the deprecated `AzureAD` module for group, member, and owner lookups. The calls run inside parallel runspaces, where each worker opens its own app-only certificate connection. A Microsoft Graph migration has to rework that per-worker connection pattern (`Connect-MgGraph` per runspace) and the property mapping (`ObjectId` to `Id`, `CreationDateTime` to `CreatedDateTime`), and it cannot be verified without a live tenant run, so it is **deferred on purpose** instead of being changed blind. The script header notes the same limitation. The tool keeps working as documented with the AzureAD module on Windows PowerShell 5.1.
+
 ## 👤 Author
 
 **Mohammad Abdelkader Omar**
