@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `Add-DevicesToAzureADGroup` 2.0.0: migrated from the deprecated AzureAD module to the Microsoft Graph PowerShell SDK (`Get-MgGroup` / `Get-MgDevice` / `Get-MgGroupMember` / `New-MgGroupMember`; delegated scopes `Device.Read.All`, `GroupMember.ReadWrite.All`). Device lookup now uses a Graph `displayName` prefix filter, group display name must be unique, and membership is checked before adding. Parameters and exit-code contract unchanged. Tenant validation pending — no live tenant run yet.
+
 - `Get-M365LicenseUsageReport`: tenant-level license usage per SKU (total, consumed, available, waste percentage) using the Microsoft Graph PowerShell SDK (`Get-MgSubscribedSku`, read-only `Organization.Read.All` scope), with optional CSV export.
 - `Get-MailboxForwardingAudit`: read-only Exchange Online audit of mailbox forwarding properties and forwarding/redirect inbox rules, flagging targets outside the tenant accepted domains, with optional CSV export.
 
