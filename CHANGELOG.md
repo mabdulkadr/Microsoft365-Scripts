@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `Get-M365LicenseUsageReport`: tenant-level license usage per SKU (total, consumed, available, waste percentage) using the Microsoft Graph PowerShell SDK (`Get-MgSubscribedSku`, read-only `Organization.Read.All` scope), with optional CSV export.
+- `Get-MailboxForwardingAudit`: read-only Exchange Online audit of mailbox forwarding properties and forwarding/redirect inbox rules, flagging targets outside the tenant accepted domains, with optional CSV export.
+
 - SECURITY.md, GitHub issue templates, and a pull request template (community health files, unified across the author's repositories).
 - Documented known-limitation notes in the `Add-DevicesToAzureADGroup` and `Get-GroupMailboxActivityReport` READMEs (AzureAD module dependency; Graph migration deferred with the technical reason recorded).
 

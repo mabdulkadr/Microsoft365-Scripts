@@ -63,6 +63,7 @@ cd Get-EntraLicenseReport
 | [Get-EntraGroupAudit](Get-EntraGroupAudit/README.md) | Group inventory with optional member export |
 | [Get-EntraGuestUserAudit](Get-EntraGuestUserAudit/README.md) | Guest user posture audit |
 | [Get-EntraLicenseReport](Get-EntraLicenseReport/README.md) | Per-user license assignment matrix + waste spotlight |
+| [Get-M365LicenseUsageReport](Get-M365LicenseUsageReport/README.md) | Tenant-level license usage per SKU: total, consumed, available, waste % (Graph) |
 | [Get-EntraRiskyUsers](Get-EntraRiskyUsers/README.md) | Risky users + 14-day risk detections |
 | [Get-EntraSignInReport](Get-EntraSignInReport/README.md) | Sign-in log analysis (failures, MFA, legacy auth, risk) |
 
@@ -71,6 +72,7 @@ cd Get-EntraLicenseReport
 | Tool | What it does |
 |------|--------------|
 | [Get-GroupMailboxActivityReport](Get-GroupMailboxActivityReport/README.md) | Per-group mailbox activity (7/30/90d) with HTML dashboard + email |
+| [Get-MailboxForwardingAudit](Get-MailboxForwardingAudit/README.md) | Mailbox forwarding and inbox-rule audit with external-target flags (EXO) |
 | [Get-M365UserActivityReport](Get-M365UserActivityReport/README.md) | Exchange Online last-logon per mailbox |
 | [Get-M365UserLastActivityReport](Get-M365UserLastActivityReport/README.md) | Real last-logon report with inactivity filters |
 | [Get-PasswordExpiryReport](Get-PasswordExpiryReport/README.md) | Password change/expiry reports, six angles |
