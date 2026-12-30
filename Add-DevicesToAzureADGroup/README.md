@@ -10,7 +10,7 @@ Resolves names to Device Object IDs first — the step Azure AD's bulk import ca
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#%EF%B8%8F-requirements)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
-[![Version](https://img.shields.io/badge/Version-1.0.0-334155?style=for-the-badge)](#-overview)
+[![Version](https://img.shields.io/badge/Version-2.0.0-334155?style=for-the-badge)](#-overview)
 
 [Overview](#-overview) • [Features](#-features) • [Usage](#-usage) • [Parameters](#%EF%B8%8F-parameters) • [License](#-license)
 
@@ -85,50 +85,30 @@ Device names must match Entra ID exactly.
 * Windows 10 / Windows 11
 
 ### PowerShell
-* PowerShell **5.1 or later**
-* `AzureAD` module (`Install-Module AzureAD -Scope CurrentUser`)
+* PowerShell **5.1 or later** (PowerShell 7 also works since v2.0.0)
+* Microsoft Graph PowerShell SDK (`Install-Module Microsoft.Graph -Scope CurrentUser`) — modules `Microsoft.Graph.Groups` and `Microsoft.Graph.Identity.DirectoryManagement`
 
 ### Permissions
-* Group membership management; app permissions `Group.ReadWrite.All`, `Device.Read.All`, `Directory.Read.All` for service runs.
+* Delegated Graph scopes consented at connect: `Device.Read.All` and `GroupMember.ReadWrite.All`; a directory role such as Groups Administrator is recommended.
 
 ---
 
 # 🛡 Operational Notes
-* Connects to Azure AD automatically before operating.
+* Connects to Microsoft Graph automatically before operating (reuses an existing session when it already carries the required scopes).
 * Members already in the group are skipped, not errored.
 * Sample input: `SampleDevicesFile.csv` in this folder.
 * Reference: [Andrew IT Dev Lab — Add Devices to Group in Azure AD](https://github.com/andrewitdevlab/blog-content/tree/main/Azure%20AD/Scripts/Add%20Devices%20to%20Group).
 
 ---
 
-### Known limitation — AzureAD module dependency
+### Graph migration (v2.0.0)
 
-This tool still uses the deprecated `AzureAD` PowerShell module, so it needs Windows PowerShell 5.1 (the AzureAD module does not run on PowerShell 7). A Microsoft Graph migration was reviewed and **deferred on purpose**: the device lookup relies on `Get-AzureADDevice -SearchString`, whose Graph equivalent (`Get-MgDevice -SearchString`) behaves differently across Graph SDK versions (it needs a consistency-level header and a count variable for `$search` queries). The migration will be done only after a verified test run against a tenant, so the tool's behaviour does not change silently. Everything else in this repository that could be migrated with confirmed equivalents has been migrated.
+Version 2.0.0 replaces the deprecated `AzureAD` module with the Microsoft Graph PowerShell SDK (`Get-MgGroup`, `Get-MgDevice`, `Get-MgGroupMember`, `New-MgGroupMember`). Public parameters (`-GroupName`, `-InputFile`) and the per-device output contract (added / already member / not found, exit 0/1) are unchanged. Documented differences:
 
-## 👤 Author
+* **Device lookup:** the old `Get-AzureADDevice -SearchString` is replaced by the closest Graph equivalent, a `displayName` prefix filter (`startswith(displayName, '...')`). Keep CSV device names exact; every prefix match is processed, as before.
+* **Group lookup:** exact display-name match, and the name must now be unique — the script stops with an error if more than one group shares the name (the AzureAD version behaved ambiguously in that case).
+* **Already-member handling:** group members are read once up front and membership is checked before adding, instead of relying on a failed add attempt.
+* **Platform:** the tool now runs on Windows PowerShell 5.1 and PowerShell 7 (the AzureAD module required 5.1).
+* **Permissions:** delegated Graph scopes `Device.Read.All` + `GroupMember.ReadWrite.All`, consented via `Connect-MgGraph` at runtime.
 
-**Mohammad Abdelkader Omar**
-GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
-Website: [momar.tech](https://momar.tech)
-
----
-
-## 📜 License
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
-
----
-
-## ⚠ Disclaimer
-
-This skill and every script it generates are provided as-is with no warranty of any kind. Test generated tools in a staging environment before deploying to production. The authors assume no liability for any damage or data loss resulting from their use.
-
----
-<div align="center">
-
-⭐ **If this skill saves you time, star the repo — it helps others find it.**
-
-[Report an Issue](../../issues) · [momar.tech](https://momar.tech)
-
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
-
-</div>
+> **Tenant validation pending:** the migration is parse- and analyzer-verified, but has not yet had a live run against a tenant. First run by the owner should be supervised, against a test group.
